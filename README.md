@@ -74,3 +74,4 @@ Depois abra `http://localhost:8000`.
 - `styles.css` — visual comic e responsividade.
 - `app.js` — navegação, leitor, autenticação e publicação.
 - `supabase-schema.sql` — tabelas, políticas de acesso e bucket.
+- Atualização de publicação do HQVERSE.
