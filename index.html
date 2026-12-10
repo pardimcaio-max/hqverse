@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171717">
+  <meta name="description" content="HQVERSE — quadrinhos independentes para descobrir e ler.">
+  <title>HQVERSE — Um universo de histórias</title>
+  <link rel="stylesheet" href="styles.css"><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" data-view="home"><span>HQ</span>VERSE<span class="bang">!</span></a>
+    <nav><button class="nav-btn active" data-view="home">Início</button><button class="nav-btn" data-view="library">Biblioteca</button><button class="nav-btn" data-view="account">Minha conta</button><button class="nav-btn admin-link" data-view="admin">Criador</button></nav>
+  </header>
+  <main>
+    <section id="home-view" class="view">
+      <div class="hero halftone"><p class="eyebrow">SEU PRÓXIMO UNIVERSO COMEÇA AQUI</p><h1>HISTÓRIAS<br><span>FORA DA</span><br>REALIDADE<span class="bang">!</span></h1><p class="hero-copy">Quadrinhos independentes, personagens inesquecíveis e mundos esperando para serem descobertos.</p><button class="comic-button" data-view="library">EXPLORAR HQS →</button><span class="burst burst-one">POW!</span><span class="burst burst-two">ZAP!</span></div>
+      <div class="section-heading"><div><p class="eyebrow">ESCOLHA SUA AVENTURA</p><h2>Em destaque</h2></div><a href="#" data-view="library">Ver biblioteca →</a></div><div id="featured-grid" class="comic-grid"><div class="empty-state">Carregando histórias...</div></div>
+    </section>
+    <section id="library-view" class="view hidden"><p class="eyebrow">TODAS AS EDIÇÕES</p><h1 class="page-title">Biblioteca<span class="bang">!</span></h1><p class="section-note">Explore as histórias. Para ler os episódios, entre ou crie sua conta.</p><div id="library-grid" class="comic-grid"><div class="empty-state">Carregando histórias...</div></div></section>
+    <section id="account-view" class="view hidden"><p class="eyebrow">ENTRE PARA O UNIVERSO</p><h1 class="page-title">Área do leitor<span class="bang">!</span></h1>
+      <div id="account-session" class="admin-panel hidden"><h2>Você está conectado!</h2><p id="account-welcome"></p><p id="account-age"></p><button id="reader-logout" class="outline-button">SAIR DA CONTA</button></div>
+      <div id="account-forms" class="account-grid">
+        <div class="admin-panel"><h2>Entrar</h2><p>Acesse sua conta para continuar lendo.</p><form id="reader-login-form" class="stack"><label>E-mail<input id="reader-login-email" type="email" required autocomplete="email"></label><label>Senha<input id="reader-login-password" type="password" required autocomplete="current-password"></label><button class="comic-button" type="submit">ENTRAR</button></form><p id="reader-login-message" class="form-message"></p></div>
+        <div class="admin-panel"><h2>Criar conta</h2><p>O cadastro é gratuito e leva só um minuto.</p><form id="signup-form" class="stack"><label>Nome<input id="signup-name" maxlength="80" required autocomplete="name"></label><label>E-mail<input id="signup-email" type="email" required autocomplete="email"></label><label>Data de nascimento<input id="signup-birth" type="date" required></label><label>Senha<input id="signup-password" type="password" minlength="8" required autocomplete="new-password"><small>Use pelo menos 8 caracteres.</small></label><button class="comic-button" type="submit">CRIAR MINHA CONTA ✦</button></form><p id="signup-message" class="form-message"></p></div>
+      </div>
+    </section>
+    <section id="reader-view" class="view hidden"><button id="back-library" class="back-button">← VOLTAR À BIBLIOTECA</button><div class="reader-heading"><p class="eyebrow" id="reader-series"></p><h1 id="reader-title"></h1></div><div class="reader-frame"><img id="reader-image" alt="Página do quadrinho"></div><div class="reader-controls"><button id="prev-page" class="comic-button secondary">← ANTERIOR</button><span id="page-counter">Página 1 de 1</span><button id="next-page" class="comic-button">PRÓXIMA →</button></div><div class="chapter-picker"><label for="chapter-select">Capítulo</label><select id="chapter-select"></select></div></section>
+    <section id="admin-view" class="view hidden"><p class="eyebrow">BASTIDORES DO UNIVERSO</p><h1 class="page-title">Painel do criador<span class="bang">!</span></h1>
+      <div id="auth-panel" class="admin-panel"><h2>Acesso do criador</h2><p>Entre com a conta autorizada para administrar o HQVERSE.</p><form id="login-form" class="stack"><label>E-mail<input id="login-email" type="email" required autocomplete="username"></label><label>Senha<input id="login-password" type="password" required autocomplete="current-password"></label><button class="comic-button" type="submit">ENTRAR</button></form><p id="login-message" class="form-message"></p></div>
+      <div id="creator-panel" class="admin-panel hidden"><div class="admin-top"><div><h2>Nova publicação</h2><p>Cadastre uma HQ e seu primeiro capítulo.</p></div><button id="logout-button" class="outline-button">Sair</button></div>
+        <form id="publish-form" class="stack"><label>Título da HQ<input id="comic-title" maxlength="100" required placeholder="Ex.: A última aventura"></label><label>Sinopse<textarea id="comic-description" rows="3" maxlength="700" placeholder="Apresente sua história aos leitores"></textarea></label><label>Classificação indicativa<select id="comic-age" required><option value="0">Livre</option><option value="10">10 anos</option><option value="12">12 anos</option><option value="14">14 anos</option><option value="16">16 anos</option><option value="18">18 anos</option></select></label><label>Capa da HQ<input id="comic-cover" type="file" accept="image/png,image/jpeg,image/webp" required></label><div class="divider"></div><label>Título do capítulo<input id="chapter-title" maxlength="100" required placeholder="Ex.: Capítulo 1 — O começo"></label><label>Páginas do capítulo<input id="chapter-pages" type="file" accept="image/png,image/jpeg,image/webp" multiple required><small>Selecione as imagens na ordem de leitura. Numere os arquivos (001, 002, 003...) para facilitar.</small></label><label class="check-label"><input id="publish-now" type="checkbox" checked> Publicar imediatamente</label><button class="comic-button" type="submit">PUBLICAR NO HQVERSE ✦</button></form><p id="publish-message" class="form-message"></p><div class="divider"></div><h2>Suas histórias</h2><div id="admin-comics" class="admin-list"></div>
+      </div>
+    </section>
+  </main>
+  <footer><strong>HQVERSE<span class="bang">!</span></strong><span>Um universo de histórias independentes.</span></footer><div id="toast" class="toast" role="status"></div><script src="app.js"></script>
+</body></html>
